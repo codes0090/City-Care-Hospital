@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HealthCare Premium Medical Center - Responsive healthcare website with modern UI, doctor profiles, and appointment form.">
+    <title>HealthCare | Premium Medical Center</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --bg-light: #f9fbfd;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+
+        /* --- Global Headings --- */
+        h1, h2, h3, .logo { font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; }
+        .playfair { font-family: 'Playfair Display', serif; }
+
+        /* --- Navigation --- */
+        nav {
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.6rem; color: var(--secondary); letter-spacing: 1px; }
+        .logo span { color: var(--primary); font-weight: 900; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: var(--primary); font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
+        nav ul li a:hover { color: var(--secondary); }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 90vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), 
+                        url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        #home h1 { font-size: 4rem; font-weight: 900; margin-bottom: 1rem; letter-spacing: -1px; text-align: center; }
+#home p { font-size: 1.2rem; max-width: 700px; margin-bottom: 2rem; font-family: 'Playfair Display', serif; text-align: center; }
+
+/* --- Hero Section Mobile Scaling --- */
+@media (max-width: 768px) {
+    #home h1 { font-size: 2.2rem; }
+    #home p { font-size: 1rem; max-width: 90%; }
+    #home .btn { padding: 12px 25px; font-size: 0.9rem; }
+}
+        .btn {
+            background: var(--secondary);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.4s;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+        .btn:hover { background: #2980b9; transform: translateY(-3px); }
+
+        /* --- ABOUT SECTION (Updated with Playfair) --- */
+        #about { padding: 100px 10%; background: var(--white); }
+        .about-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+        .about-image { position: relative; }
+        .about-image img { width: 100%; border-radius: 20px; box-shadow: 30px 30px 0 var(--bg-light); }
+        
+        .about-content span { color: var(--secondary); font-weight: 700; letter-spacing: 2px; font-size: 0.8rem; }
+        .about-content h2 { font-size: 3rem; font-weight: 900; margin: 15px 0; color: var(--primary); line-height: 1.1; }
+        .about-content .quote { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.5rem; 
+            color: var(--text-light); 
+            font-style: italic; 
+            border-left: 4px solid var(--secondary); 
+            padding-left: 20px; 
+            margin: 25px 0;
+        }
+        .about-content .desc { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #555; margin-bottom: 30px; }
+
+        /* Stats in About */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .stat-box h4 { font-family: 'Montserrat'; font-size: 1.8rem; color: var(--secondary); }
+        .stat-box p { font-size: 0.8rem; text-transform: uppercase; font-weight: 700; color: var(--primary); }
+
+        /* --- Departments --- */
+        #departments { background: var(--bg-light); padding: 80px 10%; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; }
+        .dept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .dept-card { background: white; padding: 40px; border-radius: 15px; text-align: center; transition: 0.3s; }
+        .dept-card i { font-size: 3rem; color: var(--secondary); margin-bottom: 20px; }
+        .dept-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        /* --- Doctors --- */
+        #doctors { padding: 80px 10%; }
+        .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .doc-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; }
+        .doc-card img { width: 100%; height: 300px; object-fit: cover; }
+        .doc-info { padding: 20px; }
+        .doc-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .doc-info p { font-family: 'Playfair Display'; font-style: italic; color: var(--secondary); }
+
+        /* --- Contact & Map --- */
+        #contact { padding: 80px 10%; background: var(--primary); color: white; }
+        .contact-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; }
+        iframe { width: 100%; height: 350px; border: none; border-radius: 15px; }
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 8px; border: none; font-family: 'Poppins';
+        }
+        
+        footer { background: #1a252f; color: #bdc3c7; text-align: center; padding: 30px; font-size: 0.9rem; }
+
+        @media (max-width: 992px) {
+            .about-wrapper, .contact-container { grid-template-columns: 1fr; }
+            #home h1 { font-size: 2.5rem; }
+        }
+        /* --- Hamburger Menu --- */
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--primary);
+}
+
+@media (max-width: 992px) {
+    nav ul.nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: var(--white);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    nav ul.nav-links li {
+        margin: 20px 0;
+        text-align: center;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    nav ul.nav-links.active {
+        display: flex;
+    }
+}
+.hamburger { display: none; font-size: 1.8rem; cursor: pointer; color: var(--primary); }
+
+@media (max-width: 992px) {
+    .hamburger { display: block; }
+    nav ul.nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: var(--white);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    nav ul.nav-links li { margin: 20px 0; text-align: center; }
+    nav ul.nav-links.active { display: flex; }
+}
+    </style>
+</head>
+<body>
+
+   <nav>
+    <div class="logo">HEALTH<span>CARE</span></div>
+    <div class="hamburger">
+        <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="btn" style="padding: 10px 20px; font-size: 0.8rem;">Emergency</a></li>
+    </ul>
+</nav>
+
+    <section id="home">
+        <h1>Compassionate Care.</h1>
+        <p>Leading the way in medical excellence with state-of-the-art facilities and world-class specialists.</p>
+        <a href="#contact" class="btn">Book Appointment</a>
+    </section>
+
+    <section id="about">
+        <div class="about-wrapper">
+            <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80" alt="Hospital" loading="lazy">
+            </div>
+            <div class="about-content">
+                <span>SINCE 1998</span>
+                <h2>Revolutionizing Modern Healthcare</h2>
+                <p class="quote">"Hamara maqsad sirf ilaaj nahi, balkay aapki mukammal sehat aur khush-haali hai."</p>
+                <p class="desc">
+                    At HealthCare, we believe in a patient-first approach. Our facility is equipped with the latest diagnostic tools, ensuring that you receive the most accurate and efficient treatment possible.
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-box"><h4>25+</h4><p>Years of Service</p></div>
+                    <div class="stat-box"><h4>150+</h4><p>Expert Doctors</p></div>
+                    <div class="stat-box"><h4>12k+</h4><p>Successful Surgeries</p></div>
+                    <div class="stat-box"><h4>24/7</h4><p>Emergency Support</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="departments">
+        <div class="section-header">
+            <h2>Our Specialized Departments</h2>
+        </div>
+        <div class="dept-grid">
+            <div class="dept-card">
+                <i class="fas fa-heart"></i>
+                <h3>Cardiology</h3>
+                <p>Expert heart care and surgery.</p>
+            </div>
+            <div class="dept-card">
+                <i class="fas fa-brain"></i>
+                <h3>Neurology</h3>
+                <p>Treating complex brain disorders.</p>
+            </div>
+            <div class="dept-card">
+                <i class="fas fa-tooth"></i>
+                <h3>Dental Care</h3>
+                <p>Advanced oral health solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors">
+        <div class="section-header">
+            <h2>Meet Our Experts</h2>
+        </div>
+        <div class="doc-grid">
+            <div class="doc-card">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=60" alt="Doctor" loading="lazy">
+                <div class="doc-info">
+                    <h3>Dr. James Wilson</h3>
+                    <p>Chief of Surgery</p>
+                </div>
+            </div>
+            <div class="doc-card">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=60" alt="Doctor">
+                <div class="doc-info">
+                    <h3>Dr. Emily Stone</h3>
+                    <p>Cardiologist Specialist</p>
+                </div>
+            </div>
+            <div class="doc-card">
+                <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=60" alt="Doctor">
+                <div class="doc-info">
+                    <h3>Dr. Robert Fox</h3>
+                    <p>Senior Neurologist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2 style="color:white; margin-bottom:20px;">Get In Touch</h2>
+                <p class="playfair" style="font-size:1.2rem; margin-bottom:30px;">Available 24/7 for your medical emergencies.</p>
+                <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+                <p><i class="fas fa-envelope"></i> help@healthcare.com</p>
+                <br>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.313992521698!2d67.06246451433246!3d24.887320050308027!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e9447333d7b%3A0x6d9f75a7c2e0b503!2sAga%20Khan%20University%20Hospital!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="contact-form">
+                <h3 style="margin-bottom:20px;">Book Appointment</h3>
+                <form id="contactForm">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <select name="service">
+        <option>Choose Department</option>
+        <option>Cardiology</option>
+        <option>Neurology</option>
+        <option>Pediatrics</option>
+    </select>
+    <textarea name="message" rows="5" placeholder="How can we help you?"></textarea>
+    <button type="submit" class="btn" style="border:none; width:100%; cursor:pointer;">Send Request</button>
+    <p id="formMessage" style="margin-top:10px; display:none; color: var(--secondary); font-weight:600;">Thank you! Your request has been sent.</p>
+</form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+<p>&copy; 2026 HealthCare Premium Hospital. All Rights Reserved.</p>
+<p>Designed & Developed by Anosha Ansari</p>
+</footer>
+
+  <script>
+// Hamburger Menu
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+
+// Contact Form
+const contactForm = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+
+contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    formMessage.style.display = 'block';
+    contactForm.reset();
+});
+</script>
+</body>
+</html>
